@@ -13,7 +13,10 @@ def render_report(ledger: Ledger, start: date, end: date) -> str:
     rule = "-" * 44
     lines = [f"Report {start.isoformat()} .. {end.isoformat()}", rule]
     for txn in rows:
-        lines.append(f"{txn.day.isoformat()}  {format_amount(txn.amount):>12}  {txn.memo}")
+        memo = txn.memo
+        if txn.category:
+            memo = f"{memo} [{txn.category}]"
+        lines.append(f"{txn.day.isoformat()}  {format_amount(txn.amount):>12}  {memo}")
     lines.append(rule)
     total = ledger.total_between(start, end)
     lines.append(f"Total {format_amount(total):>12}")
