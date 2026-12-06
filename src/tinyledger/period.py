@@ -7,7 +7,11 @@ from datetime import date
 
 def parse_date(text: str) -> date:
     """Parse an ISO date such as 2026-02-14."""
-    return date.fromisoformat(text.strip())
+    import re
+    text = text.strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        raise ValueError(f"invalid date: {text!r}")
+    return date.fromisoformat(text)
 
 
 def in_period(day: date, start: date | None, end: date | None) -> bool:
