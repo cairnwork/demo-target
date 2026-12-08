@@ -13,10 +13,17 @@ def parse_amount(text: str) -> Decimal:
     cleaned = text.strip().replace(",", "")
     if not cleaned:
         raise ValueError("empty amount")
+    negative = False
+    if cleaned.startswith("(") and cleaned.endswith(")"):
+        negative = True
+        cleaned = cleaned[1:-1]
+        if not cleaned:
+            raise ValueError("empty amount")
     try:
-        return Decimal(cleaned)
+        result = Decimal(cleaned)
     except InvalidOperation as exc:
         raise ValueError(f"invalid amount: {text!r}") from exc
+    return -result if negative else result
 
 
 def quantize_cents(value: Decimal) -> Decimal:
